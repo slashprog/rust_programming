@@ -1,0 +1,200 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+const PI: f32 = const 3.1415f32;
+
+fn main() -> () {
+    let mut _0: ();
+    let _4: ();
+    let mut _5: std::fmt::Arguments<'_>;
+    let mut _7: &&std::string::String;
+    let mut _8: &&std::string::String;
+    let mut _10: core::fmt::rt::Argument<'_>;
+    let mut _11: core::fmt::rt::Argument<'_>;
+    let mut _12: &[u8; 17];
+    let _13: &[core::fmt::rt::Argument<'_>; 2];
+    let mut _15: i32;
+    let mut _16: i32;
+    let mut _17: (i32, bool);
+    let _18: ();
+    let mut _19: std::fmt::Arguments<'_>;
+    let mut _21: &i32;
+    let mut _23: core::fmt::rt::Argument<'_>;
+    let mut _24: &[u8; 9];
+    let _25: &[core::fmt::rt::Argument<'_>; 1];
+    let _26: ();
+    let mut _27: std::fmt::Arguments<'_>;
+    let mut _29: &f32;
+    let mut _31: core::fmt::rt::Argument<'_>;
+    let mut _32: &[u8; 10];
+    let _33: &[core::fmt::rt::Argument<'_>; 1];
+    let mut _34: &&std::string::String;
+    let mut _35: &&std::string::String;
+    let mut _36: &i32;
+    let mut _37: &f32;
+    scope 1 {
+        debug a => const 10_i32;
+        scope 2 {
+            debug b => const 20_i32;
+            let _1: std::string::String;
+            scope 3 {
+                debug s => _1;
+                let _2: &std::string::String;
+                scope 4 {
+                    debug x => _2;
+                    let _3: &std::string::String;
+                    scope 5 {
+                        debug y => _3;
+                        let _6: (&&std::string::String, &&std::string::String);
+                        let _14: i32;
+                        scope 6 {
+                            debug args => _6;
+                            let _9: [core::fmt::rt::Argument<'_>; 2];
+                            scope 7 {
+                                debug args => _9;
+                            }
+                        }
+                        scope 8 {
+                            debug a => _14;
+                            let _20: (&i32,);
+                            let _28: (&f32,);
+                            scope 9 {
+                                debug args => _20;
+                                let _22: [core::fmt::rt::Argument<'_>; 1];
+                                scope 10 {
+                                    debug args => _22;
+                                }
+                            }
+                            scope 11 {
+                                debug args => _28;
+                                let _30: [core::fmt::rt::Argument<'_>; 1];
+                                scope 12 {
+                                    debug args => _30;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _1 = <String as From<&str>>::from(const "This is a test string") -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _2 = &_1;
+        _3 = &_1;
+        _7 = &_2;
+        _8 = &_3;
+        _6 = (move _7, move _8);
+        _34 = no_retag copy (_6.0: &&std::string::String);
+        _10 = core::fmt::rt::Argument::<'_>::new_display::<&String>(copy _34) -> [return: bb2, unwind: bb14];
+    }
+
+    bb2: {
+        _35 = no_retag copy (_6.1: &&std::string::String);
+        _11 = core::fmt::rt::Argument::<'_>::new_display::<&String>(copy _35) -> [return: bb3, unwind: bb14];
+    }
+
+    bb3: {
+        _9 = [move _10, move _11];
+        _12 = const b"\x04x = \xc0\x06, y = \xc0\x01\n\x00";
+        _13 = &_9;
+        _5 = Arguments::<'_>::new::<17, 2>(move _12, copy _13) -> [return: bb4, unwind: bb14];
+    }
+
+    bb4: {
+        _4 = std::io::_print(move _5) -> [return: bb5, unwind: bb14];
+    }
+
+    bb5: {
+        _15 = const 10_i32;
+        _16 = const 20_i32;
+        _17 = AddWithOverflow(copy _15, copy _16);
+        assert(!move (_17.1: bool), "attempt to compute `{} + {}`, which would overflow", move _15, move _16) -> [success: bb6, unwind: bb14];
+    }
+
+    bb6: {
+        _14 = move (_17.0: i32);
+        _21 = &_14;
+        _20 = (move _21,);
+        _36 = no_retag copy (_20.0: &i32);
+        _23 = core::fmt::rt::Argument::<'_>::new_display::<i32>(copy _36) -> [return: bb7, unwind: bb14];
+    }
+
+    bb7: {
+        _22 = [move _23];
+        _24 = const b"\x04a = \xc0\x01\n\x00";
+        _25 = &_22;
+        _19 = Arguments::<'_>::new::<9, 1>(move _24, copy _25) -> [return: bb8, unwind: bb14];
+    }
+
+    bb8: {
+        _18 = std::io::_print(move _19) -> [return: bb9, unwind: bb14];
+    }
+
+    bb9: {
+        _29 = const main::promoted[0];
+        _28 = (move _29,);
+        _37 = no_retag copy (_28.0: &f32);
+        _31 = core::fmt::rt::Argument::<'_>::new_display::<f32>(copy _37) -> [return: bb10, unwind: bb14];
+    }
+
+    bb10: {
+        _30 = [move _31];
+        _32 = const b"\x05PI = \xc0\x01\n\x00";
+        _33 = &_30;
+        _27 = Arguments::<'_>::new::<10, 1>(move _32, copy _33) -> [return: bb11, unwind: bb14];
+    }
+
+    bb11: {
+        _26 = std::io::_print(move _27) -> [return: bb12, unwind: bb14];
+    }
+
+    bb12: {
+        drop(_1) -> [return: bb13, unwind continue];
+    }
+
+    bb13: {
+        return;
+    }
+
+    bb14 (cleanup): {
+        drop(_1) -> [return: bb15, unwind terminate(cleanup)];
+    }
+
+    bb15 (cleanup): {
+        resume;
+    }
+}
+
+alloc4 (size: 10, align: 1) {
+    05 50 49 20 3d 20 c0 01 0a 00                   │ .PI = ....
+}
+
+alloc3 (size: 9, align: 1) {
+    04 61 20 3d 20 c0 01 0a 00                      │ .a = ....
+}
+
+alloc2 (size: 17, align: 1) {
+    0x00 │ 04 78 20 3d 20 c0 06 2c 20 79 20 3d 20 c0 01 0a │ .x = .., y = ...
+    0x10 │ 00                                              │ .
+}
+
+alloc1 (size: 21, align: 1) {
+    0x00 │ 54 68 69 73 20 69 73 20 61 20 74 65 73 74 20 73 │ This is a test s
+    0x10 │ 74 72 69 6e 67                                  │ tring
+}
+
+const main::promoted[0]: &f32 = {
+    let mut _0: &f32;
+    let mut _1: f32;
+
+    bb0: {
+        _1 = const PI;
+        _0 = &_1;
+        return;
+    }
+}

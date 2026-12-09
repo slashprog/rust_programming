@@ -1,0 +1,143 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn main() -> () {
+    let mut _0: ();
+    let mut _1: std::string::String;
+    let _4: ();
+    let mut _5: std::fmt::Arguments<'_>;
+    let mut _7: &&std::string::String;
+    let mut _8: &&std::string::String;
+    let mut _10: core::fmt::rt::Argument<'_>;
+    let mut _11: core::fmt::rt::Argument<'_>;
+    let mut _12: &[u8; 7];
+    let _13: &[core::fmt::rt::Argument<'_>; 2];
+    let _15: ();
+    let mut _16: &str;
+    let _17: ();
+    let mut _18: std::fmt::Arguments<'_>;
+    let mut _20: &&mut std::string::String;
+    let mut _22: core::fmt::rt::Argument<'_>;
+    let mut _23: &[u8; 4];
+    let _24: &[core::fmt::rt::Argument<'_>; 1];
+    let mut _25: &&std::string::String;
+    let mut _26: &&std::string::String;
+    let mut _27: &&mut std::string::String;
+    scope 1 {
+        debug s => _1;
+        let _2: &std::string::String;
+        scope 2 {
+            debug r1 => _2;
+            let _3: &std::string::String;
+            scope 3 {
+                debug r2 => _3;
+                let _6: (&&std::string::String, &&std::string::String);
+                let _14: &mut std::string::String;
+                scope 4 {
+                    debug args => _6;
+                    let _9: [core::fmt::rt::Argument<'_>; 2];
+                    scope 5 {
+                        debug args => _9;
+                    }
+                }
+                scope 6 {
+                    debug r3 => _14;
+                    let _19: (&&mut std::string::String,);
+                    scope 7 {
+                        debug args => _19;
+                        let _21: [core::fmt::rt::Argument<'_>; 1];
+                        scope 8 {
+                            debug args => _21;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _1 = <String as From<&str>>::from(const "hello") -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _2 = &_1;
+        _3 = &_1;
+        _7 = &_2;
+        _8 = &_3;
+        _6 = (move _7, move _8);
+        _25 = no_retag copy (_6.0: &&std::string::String);
+        _10 = core::fmt::rt::Argument::<'_>::new_display::<&String>(copy _25) -> [return: bb2, unwind: bb11];
+    }
+
+    bb2: {
+        _26 = no_retag copy (_6.1: &&std::string::String);
+        _11 = core::fmt::rt::Argument::<'_>::new_display::<&String>(copy _26) -> [return: bb3, unwind: bb11];
+    }
+
+    bb3: {
+        _9 = [move _10, move _11];
+        _12 = const b"\xc0\x01 \xc0\x01\n\x00";
+        _13 = &_9;
+        _5 = Arguments::<'_>::new::<7, 2>(move _12, copy _13) -> [return: bb4, unwind: bb11];
+    }
+
+    bb4: {
+        _4 = std::io::_print(move _5) -> [return: bb5, unwind: bb11];
+    }
+
+    bb5: {
+        _14 = &mut _1;
+        _16 = const " world";
+        _15 = String::push_str(copy _14, move _16) -> [return: bb6, unwind: bb11];
+    }
+
+    bb6: {
+        _20 = &_14;
+        _19 = (move _20,);
+        _27 = no_retag copy (_19.0: &&mut std::string::String);
+        _22 = core::fmt::rt::Argument::<'_>::new_display::<&mut String>(copy _27) -> [return: bb7, unwind: bb11];
+    }
+
+    bb7: {
+        _21 = [move _22];
+        _23 = const b"\xc0\x01\n\x00";
+        _24 = &_21;
+        _18 = Arguments::<'_>::new::<4, 1>(move _23, copy _24) -> [return: bb8, unwind: bb11];
+    }
+
+    bb8: {
+        _17 = std::io::_print(move _18) -> [return: bb9, unwind: bb11];
+    }
+
+    bb9: {
+        drop(_1) -> [return: bb10, unwind continue];
+    }
+
+    bb10: {
+        return;
+    }
+
+    bb11 (cleanup): {
+        drop(_1) -> [return: bb12, unwind terminate(cleanup)];
+    }
+
+    bb12 (cleanup): {
+        resume;
+    }
+}
+
+alloc4 (size: 4, align: 1) {
+    c0 01 0a 00                                     │ ....
+}
+
+alloc3 (size: 6, align: 1) {
+    20 77 6f 72 6c 64                               │  world
+}
+
+alloc2 (size: 7, align: 1) {
+    c0 01 20 c0 01 0a 00                            │ .. ....
+}
+
+alloc1 (size: 5, align: 1) {
+    68 65 6c 6c 6f                                  │ hello
+}
