@@ -16,6 +16,7 @@ struct NewsArticle {
     location: String,
 }
 
+
 impl Summarizable for NewsArticle {
     fn summary(&self) -> String {
         format!("{} ({})", self.headline, self.location)

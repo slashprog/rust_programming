@@ -8,7 +8,7 @@ fn main() {
 
     stdin()
       .read_line(&mut filename)
-      .expect("Failed to read line");
+      .expect("Failed to read line"); // panic on error with the error message
  
     let mut file = match File::open(filename.trim()) {
         Ok(f) => { println!("File opened successfully: {:?}", f); f },

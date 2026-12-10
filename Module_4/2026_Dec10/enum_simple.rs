@@ -13,13 +13,29 @@ enum Month {
     December(i32),
 }
 
-fn main() {
-
-    let m = Month::January(31);
-    m.validate(); // valid.
-    
-    let m = Month::February(30);
-    m.validate(); // invalid.
-
+impl Month {
+    fn valid(&self) -> bool {
+        match self {
+            Month::January(day) => { *day > 0 && *day <= 31 },
+            Month::February(day) => { *day > 0 && *day <= 28 },
+            Month::March(day) => { *day > 0 && *day <= 31},
+            Month::April(day) => { *day > 0 && *day <= 30},
+            _ => { false }
+        }
+    }
 
 }
+
+fn main() {
+
+    let m = Month::January(34);
+    if m.valid() {
+        println!("Valid date");
+    } else {
+        println!("Invalid date");
+    }
+    
+}
+
+// Builtin Enums: Option, Result
+
