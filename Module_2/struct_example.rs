@@ -16,15 +16,21 @@ fn main() {
         age: 30,
     };
 
+    let user2 = Box::new(User { name: String::from("John"), age: 40});
+
+
     let t1 = Test; // Creating an instance of the unit-like struct
 
     println!("User Name: {}, Age: {}", user1.name, user1.age);
     println!("This is an instance of the Test struct: {:?}", t1);
 
-    println!("User1 = {:#?}", user1); // This line will cause an error because User does not implement the Debug trait
+    println!("User1 = {:?}", user1); // This line will cause an error because User does not implement the Debug trait
+    println!("Users = {:#?}", user1);
+
+    println!("User 2 = {:?}", user2); // The struct is allocated on heap
 
     let p1 = Point(10, 20);
     let p2 = Point(30, 40);
-    println!("Point 1: {:?}", p1);
-    println!("Point 2: {:?}", p2);
+    println!("Point 1: {:?}, coordinates: {}, {}", p1, p1.0, p1.1);
+    println!("Point 2: {:?}, coordinates: {}, {}", p2, p2.0, p2.1);
 }

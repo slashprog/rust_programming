@@ -48,5 +48,11 @@ fn main() {
 
     println!("User1: {}, email: {}, active: {}, sign_in_count: {}", 
         user1.username, user1.get_email(), user1.is_active(), user1.sign_in_count);
+
+    user1.activate();
+    user1.deactivate();
+
+    user1.set_email(String::from("smith@gmail.com"));
+    println!("New email: {}", user1.get_email());
         
 }
