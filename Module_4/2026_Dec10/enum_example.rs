@@ -46,4 +46,5 @@ fn main() {
     process_message(Message::Quit);
     process_message(Message::Move {x: 20, y: 56});
     process_message(Message::Write(String::from("Test message")));
+
 }
